@@ -5,14 +5,26 @@ import Image from "next/image";
 import { ArrowRight, ChevronUp, ExternalLink } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
-function ScreenshotThumb({ src, alt }: { src: string; alt: string }) {
+function ScreenshotThumb({
+  src,
+  alt,
+  fit = "cover",
+}: {
+  src: string;
+  alt: string;
+  fit?: "cover" | "contain";
+}) {
   return (
     <Image
       src={src}
       alt={alt}
       fill
       sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
-      className="object-cover object-top"
+      className={
+        fit === "contain"
+          ? "object-contain bg-[#f3f7f7]"
+          : "object-cover object-top"
+      }
     />
   );
 }
@@ -22,6 +34,29 @@ function ScreenshotThumb({ src, alt }: { src: string; alt: string }) {
 const FEATURED_COUNT = 3;
 
 const projects: Project[] = [
+  {
+    title: "PerkPass",
+    description:
+      "Personal UI/UX case study. Explore the Figma design and click through the interactive prototype.",
+    tags: ["Personal Project", "UI/UX Design", "Figma"],
+    thumb: (
+      <ScreenshotThumb
+        src="/projects/perkpass-overview.png"
+        alt="PerkPass project overview showing its design objective, target audience, and mobile-first scope"
+        fit="contain"
+      />
+    ),
+    links: [
+      {
+        label: "Design File",
+        href: "https://www.figma.com/design/WlGOiM3mt66drX4s55wvCq/PerkPass---UI-UX-Case-Study?node-id=0-1&t=GbdOeVSwoxDFv2QJ-1&utm_source=chatgpt.com",
+      },
+      {
+        label: "Interactive Prototype",
+        href: "https://www.figma.com/proto/WlGOiM3mt66drX4s55wvCq/PerkPass---UI-UX-Case-Study?node-id=10-191&t=6yiCdZPdfDr9MREO-0&scaling=min-zoom&content-scaling=fixed&page-id=1:3&starting-point-node-id=10:191&utm_source=chatgpt.com",
+      },
+    ],
+  },
   {
     title: "Movado",
     description:
@@ -112,6 +147,7 @@ type Project = {
   tags: string[];
   thumb: ReactNode;
   href?: string;
+  links?: { label: string; href: string }[];
 };
 
 function ProjectCard({ project, reveal }: { project: Project; reveal?: boolean }) {
@@ -135,12 +171,12 @@ function ProjectCard({ project, reveal }: { project: Project; reveal?: boolean }
             >
               <ExternalLink className="size-4" />
             </a>
-          ) : (
+          ) : !project.links?.length ? (
             <ExternalLink
               aria-hidden
               className="size-4 shrink-0 text-muted/50"
             />
-          )}
+          ) : null}
         </div>
         <p className="mt-1 text-xs text-muted">{project.description}</p>
         {project.tags.length > 0 && (
@@ -154,6 +190,22 @@ function ProjectCard({ project, reveal }: { project: Project; reveal?: boolean }
               </li>
             ))}
           </ul>
+        )}
+        {project.links && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {project.links.map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-[10px] font-semibold text-primary-strong transition hover:bg-primary-soft"
+              >
+                {label}
+                <ExternalLink aria-hidden className="size-3" />
+              </a>
+            ))}
+          </div>
         )}
       </div>
     </article>

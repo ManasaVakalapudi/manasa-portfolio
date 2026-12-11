@@ -48,7 +48,19 @@ const highlights = [
 const skillGroups = [
   {
     label: "Design & UX",
-    items: ["Figma", "Responsive Design", "WCAG Accessibility", "Design Systems"],
+    items: [
+      "Figma",
+      "User Research",
+      "User Flows",
+      "Wireframing",
+      "Interaction Design",
+      "Prototyping",
+      "Visual Design",
+      "Responsive Design",
+      "Mobile-First Design",
+      "WCAG Accessibility",
+      "Design Systems",
+    ],
   },
   {
     label: "Frontend",
