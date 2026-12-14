@@ -61,7 +61,7 @@ const projects: Project[] = [
     title: "Movado",
     description:
       "Headless e-commerce platform built with Next.js and Salesforce Commerce Cloud.",
-    tags: ["Next.js", "SFCC", "Builder.io"],
+    tags: ["low-fidelity wireframes","Next.js", "SFCC", "Builder.io"],
     thumb: (
       <ScreenshotThumb src="/projects/movado.png" alt="Movado homepage" />
     ),
@@ -96,7 +96,7 @@ const projects: Project[] = [
     title: "LeapX Dashboard",
     description:
       "Cloud-based platform for collaborative HMI engineering across automotive OEMs, designers, translators, and testers.",
-    tags: ["React", "Node.js", "MongoDB", "Redis"],
+    tags: ["high-fidelity UI design", "React", "Node.js", "MongoDB", "Redis"],
     thumb: (
       <ScreenshotThumb
         src="/projects/leapx.png"
