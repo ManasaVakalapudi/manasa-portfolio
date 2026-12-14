@@ -42,7 +42,7 @@ export default function Hero() {
             </a>
             <a
               href="/resume.pdf"
-              download="Manasa-Vakalapudi-Resume.pdf"
+              download="ManasaVakalapudi-Resume.pdf"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition hover:border-primary"
             >
               <Download className="size-4" />
